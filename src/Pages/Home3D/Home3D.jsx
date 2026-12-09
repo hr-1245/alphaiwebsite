@@ -110,14 +110,14 @@ export default function Home3D() {
     const refresh = () => ScrollTrigger.refresh()
     window.addEventListener('load', refresh)
     return () => { window.removeEventListener('load', refresh); ctx.revert() }
-  }, [isStatic, compact])
+  }, [isStatic, compact, refs.close, refs.exp, refs.grid, refs.hero, refs.ribbon, refs.services])
 
   const goService = useCallback((i) => {
     const el = refs.services.current
     if (!el || isStatic || compact) { const t = document.getElementById(`h3d-svc-${i}`); if (t) t.scrollIntoView({ block: 'center' }); return }
     const total = el.offsetHeight - window.innerHeight
     window.scrollTo({ top: el.offsetTop + ((i + 0.5) / services.length) * total, behavior: reduced ? 'auto' : 'smooth' })
-  }, [isStatic, compact, reduced])
+  }, [isStatic, compact, reduced, refs.services])
 
   const flat = isStatic || compact // services stack normally; no pinned scenes for these
   return (
