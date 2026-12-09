@@ -35,8 +35,8 @@ export function useTheme() {
     return undefined
   }, [theme])
   useEffect(() => {
-    // root-relative asset URL for the mobile-bar logo swap (kept out of the CSS so webpack doesn't try to bundle it)
-    document.documentElement.style.setProperty('--h3d-logo-svg', "url('/logo/alphai-logo-2.svg')")
+    // Public-URL-aware asset path for the mobile-bar logo swap (kept out of CSS so webpack doesn't bundle it)
+    document.documentElement.style.setProperty('--h3d-logo-svg', `url('${process.env.PUBLIC_URL || ''}/logo/alphai-logo-2.svg')`)
     return () => {
       document.documentElement.removeAttribute('data-h3d-theme')
       document.documentElement.style.removeProperty('--h3d-logo-svg')

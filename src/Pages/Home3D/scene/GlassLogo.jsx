@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { buildLogoParts, LOGO_W, LOGO_H, LOGO_ASPECT } from './logoGeometry'
 import { S, ease, range, lerp } from '../state'
 
-const LOGO_URL = '/logo/alphai-logo-2.svg' // the original brand SVG (same file the header uses)
+const LOGO_URL = `${process.env.PUBLIC_URL || ''}/logo/alphai-logo-2.svg` // the original brand SVG (same file the header uses)
 
 function useLogoParts() {
   const [parts, setParts] = useState(null)

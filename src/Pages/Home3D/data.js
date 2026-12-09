@@ -4,6 +4,8 @@
 // When assets are supplied, set e.g. preview: { image: '/projects/alpha-ai-bot.webp' } and the
 // 3D panels + cards will switch to them automatically (no other code change needed).
 
+const publicAsset = (path) => `${process.env.PUBLIC_URL || ''}${path}`
+
 export const products = [
   {
     id: 'alpha-ai-bot', code: 'AI', name: 'Alpha AI BOT', category: 'Enterprise conversational AI',
@@ -17,7 +19,7 @@ export const products = [
     headline: 'Property operations—from occupancy to service delivery.',
     detail: 'A connected property-management and tenant-experience platform with optional managed services.',
     tags: ['PMS', 'Tenant app', 'Maintenance', 'Managed services'],
-    logo: '/logos/mumtalikati.avif', preview: null, href: '/contactus',
+    logo: publicAsset('/logos/mumtalikati.avif'), preview: null, href: '/contactus',
   },
   {
     id: 'investi', code: 'IN', name: 'Investi', category: 'Digital investments',
@@ -51,20 +53,20 @@ export const services = [
 ]
 
 export const clients = [
-  ['Al Madina TakaFull', '/logos/al-madina.png'],
-  ['Bank Nizwa', '/logos/bank-nizwar.svg'],
-  ['Golden Group Holding', '/logos/golden_group.png'],
-  ['Pakistan School', '/logos/pakistan-schools.png'],
-  ['Taameer Investment', '/logos/taameer-investment1.png'],
-  ['Takaful Oman Insurance', '/logos/takaful-logo.png'],
-  ['Mumtalikati', '/logos/mumtalikati.avif'],
-  ['Investi', '/logos/Investi.png'], // fixes the broken /logos/Investi.png reference from the SPA branch
-  ['Khudi', '/logos/khudi.png'],
-  ['Oman Arab Bank', '/logos/logo_omanBank.png'],
-  ['Redwoods', '/logos/logo-redwoods.png'],
-  ['Golden Agriculture Company', '/logos/logoo-golden.png'],
-  ['PMC Oman', '/logos/pmclogo.png'],
-  ['Burooj Group', '/logos/logo-burooj.png'],
+  ['Al Madina TakaFull', publicAsset('/logos/al-madina.png')],
+  ['Bank Nizwa', publicAsset('/logos/bank-nizwar.svg')],
+  ['Golden Group Holding', publicAsset('/logos/golden_group.png')],
+  ['Pakistan School', publicAsset('/logos/pakistan-schools.png')],
+  ['Taameer Investment', publicAsset('/logos/taameer-investment1.png')],
+  ['Takaful Oman Insurance', publicAsset('/logos/takaful-logo.png')],
+  ['Mumtalikati', publicAsset('/logos/mumtalikati.avif')],
+  ['Investi', publicAsset('/logos/Investi.png')], // fixes the broken /logos/Investi.png reference from the SPA branch
+  ['Khudi', publicAsset('/logos/khudi.png')],
+  ['Oman Arab Bank', publicAsset('/logos/logo_omanBank.png')],
+  ['Redwoods', publicAsset('/logos/logo-redwoods.png')],
+  ['Golden Agriculture Company', publicAsset('/logos/logoo-golden.png')],
+  ['PMC Oman', publicAsset('/logos/pmclogo.png')],
+  ['Burooj Group', publicAsset('/logos/logo-burooj.png')],
 ].map(([name, logo]) => ({ name, logo }))
 
 // href only where a matching route exists today.
@@ -82,10 +84,10 @@ export const model = [
 ]
 
 export const team = [
-  { name: 'Sheikh Harith Al Ghazali', role: 'Chairman', image: '/img/team/sheikh.webp' },
-  { name: 'Faheem Aslam', role: 'CEO', image: '/img/team/faheem.webp' },
-  { name: 'Usman Mahmud', role: 'Director Consulting', image: '/img/team/usman.webp' },
-  { name: 'Adil Zaheer', role: 'CTO', image: '/img/team/adil.webp' },
+  { name: 'Sheikh Harith Al Ghazali', role: 'Chairman', image: publicAsset('/img/team/sheikh.webp') },
+  { name: 'Faheem Aslam', role: 'CEO', image: publicAsset('/img/team/faheem.webp') },
+  { name: 'Usman Mahmud', role: 'Director Consulting', image: publicAsset('/img/team/usman.webp') },
+  { name: 'Adil Zaheer', role: 'CTO', image: publicAsset('/img/team/adil.webp') },
 ]
 
 export const insights = [
